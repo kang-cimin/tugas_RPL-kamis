@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Detail Pesanan</h1>
+
+    <p><b>Nama : </b>{{order.nama_pembeli}}</p>
+    <p><b>Waktu : </b>{{order.waktu}}</p>
+    <p><b>Metode: </b>{{order.metode}}</p>
+
+    <hr>
+
+    <h3>Daftar Pesanan</h3>
+
+    <ul>
+        {% for item in order["items"] %}
+        <li>{{item.nama}} - {{item.jumlah}} - {{item.subtotal}}</li>
+        {% endfor %}
+    </ul>
+
+    <hr>
+
+    <p><b>Total : </b>Rp. {{order.total}}</p>
+
+    <br>
+
+    <a href="/dashboard">Kembali</a>
+</body>
+</html>

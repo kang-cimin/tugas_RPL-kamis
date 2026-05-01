@@ -1,0 +1,70 @@
+body {
+    font-family: Arial;
+    background: #f5f5f5;
+}
+
+.container {
+    width: 400px;
+    margin: auto;
+}
+
+.header {
+    background: orange;
+    color: white;
+    padding: 15px;
+    border-radius: 10px 10px 0 0;
+}
+
+.card {
+    background: white;
+    padding: 15px;
+    margin-top: 10px;
+    border-radius: 10px;
+}
+.order-top{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.order {
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #ddd;
+}
+.order a{
+    font-size: 14px;
+    color: blue;
+    text-decoration: none;
+}
+
+.utama h1 {
+    margin: 5px 0;
+}
+
+.row {
+    display: flex;
+    justify-content: space-between;
+}
+
+.menu {
+    display: flex;
+    justify-content: space-around;
+}
+
+.menu-box {
+    text-align: center;
+    text-decoration: none;
+    color: black;
+}
+
+.icon {
+    width: 40px;
+    height: 40px;
+    background: orange;
+    margin: auto;
+    border-radius: 5px;
+}
+
+.icon.merah {
+    background: red;
+}

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='menu.css') }}">
+</head>
+<body>
+
+    <h1>Menu Makanan</h1>
+    
+    <form method="POST" action="/checkout">
+
+        {% for item in data_menu %}
+
+        <div class="card">
+            <h3>{{item.name}}</h3>
+
+            <p>Rp {{item.harga}}</p>
+            
+            <input type="number" 
+                    name="jumlah_{{item.id}}" 
+                    min="0" 
+                    value="{{last_order.get('jumlah_' ~ item.id, 0) }}">
+        </div>
+
+        {% endfor %}
+
+        <button type="submit">Pesan Sekarang</button>
+    </form>
+
+</body>
+</html>

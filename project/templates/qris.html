@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>QRIS</h1>
+
+    <p>Total: Rp. {{data.total}}</p>
+
+    <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=bayar">
+
+    <br><br>
+
+    <form method="POST" action="/qris-success">
+        <button type="submit">Saya Sudah Bayar</button>
+    </form>
+    
+</body>
+</html>

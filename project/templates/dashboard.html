@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <!-- HEADER -->
+    <div class="header">
+        <h2>Nasi Uduk Umi</h2>
+    </div>
+
+    <!-- CARD TOTAL -->
+    <div class="card utama">
+
+        <div class="row">
+            <div>
+                <p>Pendapatan Hari Ini</p>
+                <b>Rp {{ total_hari_ini }}</b>
+            </div>
+            <div>
+                <p>Transaksi Hari Ini</p>
+                <b>{{ jumlah_hari_ini }}</b>
+            </div>
+        </div>
+    </div>
+
+    <!-- MENU NAVIGASI -->
+    <div class="card menu">
+        <a href="/menu" class="menu-box">
+            <div class="icon"></div>
+            <p>Menu</p>
+        </a>
+
+        <a href="/statistik" class="menu-box">
+            <div class="icon merah"></div>
+            <p>Statistik</p>
+        </a>
+    </div>
+
+    <!-- RIWAYAT -->
+    <div class="card">
+        <h3>Riwayat Transaksi</h3>
+
+        {% if orders %}
+            {% for order in orders %}
+                <div class="order">
+                    <div class="order-top">
+                        <span>{{order.nama_pembeli}} - Rp. {{order.total}}</span>
+                        <a href="/detail/{{loop.index0}}">Lihat detail</a>
+                    </div>
+                </div>
+            {% endfor %}
+        {% else %}
+            <p>Belum ada transaksi</p>
+        {% endif %}
+    </div>
+
+</div>
+
+</body>
+</html>

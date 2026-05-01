@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+    <h1>Checkout</h1>
+
+    {% for item in pesanan %}
+        <p>{{item.nama}} - {{item.jumlah}} pcs = Rp {{item.subtotal}}</p>
+    {%endfor%}
+
+    <h2>Total: Rp. {{total}}</h2>
+
+    <a href="/menu">Kembali ke Menu</a>
+
+    <form method="POST" action="/bayar">
+        
+        <input type="hidden" name="total" value="{{total}}">
+        
+        <label>
+            <input type="radio" name="metode_pembayaran" value="cash" required>
+            Cash
+        </label>
+
+        <label>
+            <input type="radio" name="metode_pembayaran" value="qris" required>
+            QRIS
+        </label>
+
+        <br><br>
+        <h3>Masukan Nama</h3>
+        <input type="text" name="nama_pembeli" placeholder="Opsional">
+
+        <br><br>
+
+        <button type="submit">Bayar Sekarang</button>
+    </form>
+    
+</body>
+</html>
