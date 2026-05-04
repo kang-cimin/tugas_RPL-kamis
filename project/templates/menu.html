@@ -1,35 +1,59 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Menu Makanan Kami</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='menu.css') }}"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <header>
+      <h1>Menu Makanan</h1>
+      <p>Pilih hidangan favoritmu dan pesan sekarang!</p>
+    </header>
 
-    <link rel="stylesheet" href="{{ url_for('static', filename='menu.css') }}">
-</head>
-<body>
-
-    <h1>Menu Makanan</h1>
-    
-    <form method="POST" action="/checkout">
-
+    <form method="POST" action="/checkout" class="container">
+      <div class="menu-grid">
         {% for item in data_menu %}
-
         <div class="card">
+          <div class="card-image">
+            <img
+              src="https://via.placeholder.com/300x200?text={{item.name}}"
+              alt="{{item.name}}"
+            />
+          </div>
+
+          <div class="card-content">
             <h3>{{item.name}}</h3>
+            <p class="price">
+              Rp {{ "{:,.0f}".format(item.harga).replace(',', '.') }}
+            </p>
 
-            <p>Rp {{item.harga}}</p>
-            
-            <input type="number" 
-                    name="jumlah_{{item.id}}" 
-                    min="0" 
-                    value="{{last_order.get('jumlah_' ~ item.id, 0) }}">
+            <div class="order-control">
+              <label for="jumlah_{{item.id}}">Jumlah:</label>
+              <input
+                type="number"
+                id="jumlah_{{item.id}}"
+                name="jumlah_{{item.id}}"
+                min="0"
+                value="{{last_order.get('jumlah_' ~ item.id, 0) }}"
+              />
+            </div>
+          </div>
         </div>
-
         {% endfor %}
+      </div>
 
-        <button type="submit">Pesan Sekarang</button>
+      <div class="footer-action">
+        <button type="submit" class="btn-checkout">Pesan Sekarang</button>
+      </div>
     </form>
-
-</body>
+  </body>
 </html>

@@ -1,44 +1,97 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-<body>
-    
-    <h1>Checkout</h1>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Checkout - Konfirmasi Pesanan</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='checkout.css') }}"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="checkout-container">
+      <header class="checkout-header">
+        <h1>Ringkasan Pesanan</h1>
+        <p>Periksa kembali pesanan Anda sebelum membayar</p>
+      </header>
 
-    {% for item in pesanan %}
-        <p>{{item.nama}} - {{item.jumlah}} pcs = Rp {{item.subtotal}}</p>
-    {%endfor%}
+      <div class="order-box">
+        <div class="order-list">
+          {% for item in pesanan %}
+          <div class="order-item">
+            <div class="item-info">
+              <span class="item-name">{{item.nama}}</span>
+              <span class="item-qty">{{item.jumlah}}x</span>
+            </div>
+            <span class="item-subtotal"
+              >Rp {{ "{:,.0f}".format(item.subtotal).replace(',', '.') }}</span
+            >
+          </div>
+          {% endfor %}
+        </div>
 
-    <h2>Total: Rp. {{total}}</h2>
+        <div class="total-section">
+          <span>Total Bayar</span>
+          <span class="total-amount"
+            >Rp {{ "{:,.0f}".format(total).replace(',', '.') }}</span
+          >
+        </div>
+      </div>
 
-    <a href="/menu">Kembali ke Menu</a>
+      <form method="POST" action="/bayar" class="payment-form">
+        <input type="hidden" name="total" value="{{total}}" />
 
-    <form method="POST" action="/bayar">
-        
-        <input type="hidden" name="total" value="{{total}}">
-        
-        <label>
-            <input type="radio" name="metode_pembayaran" value="cash" required>
-            Cash
-        </label>
+        <div class="input-section">
+          <label class="section-label">Nama Pembeli</label>
+          <input
+            type="text"
+            name="nama_pembeli"
+            class="name-input"
+            placeholder="Masukkan nama Anda (Opsional)"
+          />
+        </div>
 
-        <label>
-            <input type="radio" name="metode_pembayaran" value="qris" required>
-            QRIS
-        </label>
+        <div class="input-section">
+          <label class="section-label">Metode Pembayaran</label>
+          <div class="payment-options">
+            <label class="payment-card">
+              <input
+                type="radio"
+                name="metode_pembayaran"
+                value="cash"
+                required
+              />
+              <div class="card-content">
+                <span class="icon">💵</span>
+                <span class="text">Tunai / Cash</span>
+              </div>
+            </label>
 
-        <br><br>
-        <h3>Masukan Nama</h3>
-        <input type="text" name="nama_pembeli" placeholder="Opsional">
+            <label class="payment-card">
+              <input
+                type="radio"
+                name="metode_pembayaran"
+                value="qris"
+                required
+              />
+              <div class="card-content">
+                <span class="icon">📱</span>
+                <span class="text">QRIS</span>
+              </div>
+            </label>
+          </div>
+        </div>
 
-        <br><br>
-
-        <button type="submit">Bayar Sekarang</button>
-    </form>
-    
-</body>
+        <div class="action-buttons">
+          <button type="submit" class="pay-button">Bayar Sekarang</button>
+          <a href="/menu" class="back-link">Kembali ke Menu</a>
+        </div>
+      </form>
+    </div>
+  </body>
 </html>

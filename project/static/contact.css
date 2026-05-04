@@ -1,0 +1,146 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Plus Jakarta Sans", sans-serif;
+}
+
+body {
+  background: #f4f7fa;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+.contact-wrapper {
+  width: 100%;
+  max-width: 1000px; /* Sedikit diperlebar agar seimbang dengan huruf besar */
+}
+
+.contact-container {
+  background: #fff;
+  display: flex;
+  flex-wrap: wrap;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.05);
+}
+
+/* Bagian Info (Sisi Biru) */
+.contact-info {
+  flex: 1;
+  min-width: 320px;
+  background: #0071e3;
+  color: white;
+  padding: 50px; /* Padding ditambah agar lebih lega */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.contact-info h2 {
+  font-size: 2.4rem; /* Diperbesar dari 2rem */
+  margin-bottom: 20px;
+  line-height: 1.2;
+}
+
+.contact-info p {
+  font-size: 1.1rem; /* Diperbesar dari 0.95rem */
+  opacity: 0.9;
+  margin-bottom: 40px;
+  line-height: 1.6;
+}
+
+.info-details {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.info-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.info-item span {
+  font-size: 1.5rem; /* Icon diperbesar */
+}
+
+.info-item p {
+  margin-bottom: 0;
+  font-size: 1.05rem;
+  font-weight: 500;
+}
+
+/* Bagian Form (Sisi Putih) */
+.contact-form-section {
+  flex: 1.5;
+  min-width: 320px;
+  padding: 50px;
+}
+
+.form-group {
+  margin-bottom: 25px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 1rem; /* Diperbesar dari 0.85rem */
+  font-weight: 700;
+  color: #1d1d1f;
+  margin-bottom: 10px;
+}
+
+input,
+textarea {
+  width: 100%;
+  padding: 15px 18px; /* Padding input dipertebal */
+  border: 2px solid #e5e5e5; /* Garis dipertebal sedikit */
+  border-radius: 12px;
+  font-size: 1.05rem; /* Diperbesar dari 0.95rem */
+  transition: all 0.3s;
+  color: #1d1d1f;
+}
+
+input:focus,
+textarea:focus {
+  border-color: #0071e3;
+  outline: none;
+  box-shadow: 0 0 0 5px rgba(0, 113, 227, 0.1);
+}
+
+.send-btn {
+  width: 100%;
+  padding: 16px;
+  background: #0071e3;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 1.1rem; /* Diperbesar dari 1rem */
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s;
+  margin-top: 10px;
+}
+
+.send-btn:hover {
+  background: #005bb5;
+  transform: translateY(-2px);
+}
+
+/* Penyesuaian Mobile */
+@media (max-width: 768px) {
+  .contact-container {
+    flex-direction: column;
+  }
+  .contact-info,
+  .contact-form-section {
+    padding: 40px 30px;
+  }
+  .contact-info h2 {
+    font-size: 2rem;
+  }
+}

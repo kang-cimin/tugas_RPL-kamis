@@ -1,22 +1,56 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-<body>
-    <h1>QRIS</h1>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pembayaran QRIS</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='qris.css') }}"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="qris-container">
+      <header class="qris-header">
+        <div class="qris-logo">
+          <span class="q">Q</span><span class="r">R</span
+          ><span class="i">I</span><span class="s">S</span>
+        </div>
+        <p>Scan kode di bawah untuk membayar</p>
+      </header>
 
-    <p>Total: Rp. {{data.total}}</p>
+      <div class="payment-card">
+        <div class="total-display">
+          <span>Total Tagihan</span>
+          <h2>Rp {{ "{:,.0f}".format(data.total).replace(',', '.') }}</h2>
+        </div>
 
-    <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=bayar">
+        <div class="qr-wrapper">
+          <!-- QR Code dari API -->
+          <img
+            src="https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=bayar"
+            alt="QR Code Pembayaran"
+          />
+          <div class="scan-line"></div>
+        </div>
 
-    <br><br>
+        <div class="instructions">
+          <ol>
+            <li>Buka aplikasi dompet digital/bank Anda</li>
+            <li>Pilih menu <strong>Scan / Bayar</strong></li>
+            <li>Arahkan kamera ke kode QR di atas</li>
+          </ol>
+        </div>
+      </div>
 
-    <form method="POST" action="/qris-success">
-        <button type="submit">Saya Sudah Bayar</button>
-    </form>
-    
-</body>
+      <form method="POST" action="/qris-success" class="qris-footer">
+        <button type="submit" class="confirm-btn">Saya Sudah Bayar</button>
+        <p class="timer">Selesaikan pembayaran dalam <span>15:00</span></p>
+      </form>
+    </div>
+  </body>
 </html>

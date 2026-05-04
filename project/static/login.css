@@ -104,7 +104,6 @@ input:focus {
   transform: translateY(0);
 }
 
-/* Pemisah modern */
 .divider {
   display: flex;
   align-items: center;

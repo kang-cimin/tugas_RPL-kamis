@@ -1,19 +1,46 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta http-equiv="refresh" content="3;url=/dashboard">
-</head>
-<body>
-    
-    <h1>Pembayaran Berhasil</h1>
-    <p>Kembali ke dashboard...</p>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="refresh" content="4;url=/dashboard" />
+    <title>Pembayaran Berhasil</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='cash.css') }}"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="success-container">
+      <div class="icon-wrapper">
+        <div class="checkmark-circle">
+          <div class="checkmark draw"></div>
+        </div>
+      </div>
+
+      <div class="content">
+        <h1>Pembayaran Berhasil!</h1>
+        <p class="method-tag">Metode: Tunai / Cash</p>
+        <p class="message">
+          Pesanan Anda telah kami terima. Silahkan ambil struk dan pesanan Anda
+          di kasir.
+        </p>
+      </div>
+
+      <div class="loading-bar-container">
+        <div class="loading-bar"></div>
+        <p>Mengarahkan kembali ke dashboard dalam 3 detik...</p>
+      </div>
+    </div>
 
     <script>
-        setTimeout(() => {
-
-            window.location.href = "/dashboard";
-            
-        }, 3000);
+      setTimeout(() => {
+        window.location.href = "/dashboard";
+      }, 4000);
     </script>
-</body>
+  </body>
 </html>

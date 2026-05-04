@@ -1,0 +1,177 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Plus Jakarta Sans", sans-serif;
+}
+
+body {
+  background-color: #f0f2f5;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+.receipt-container {
+  background: white;
+  width: 100%;
+  max-width: 550px;
+  padding: 40px;
+  border-radius: 24px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+}
+
+.receipt-header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.status-badge {
+  display: inline-block;
+  background: #e3f9e5;
+  color: #1f7a1f;
+  padding: 6px 16px;
+  border-radius: 50px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  margin-bottom: 15px;
+}
+
+.receipt-header h1 {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: #1d1d1f;
+}
+
+.order-date {
+  color: #86868b;
+  font-size: 1.1rem;
+  margin-top: 5px;
+}
+
+/* Info Section */
+.customer-info {
+  margin-bottom: 25px;
+}
+
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  font-size: 1.1rem;
+}
+
+.info-row span {
+  color: #6e6e73;
+}
+
+.divider {
+  border: none;
+  border-top: 2px dashed #e5e5e5;
+  margin: 25px 0;
+}
+
+/* Table Section */
+.order-items h3 {
+  font-size: 1.3rem;
+  margin-bottom: 15px;
+}
+
+.item-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.item-table th {
+  text-align: left;
+  color: #86868b;
+  font-size: 0.95rem;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #f2f2f2;
+}
+
+.item-table td {
+  padding: 15px 0;
+  font-size: 1.1rem;
+  font-weight: 500;
+}
+
+.text-right {
+  text-align: right;
+}
+
+/* Footer Section */
+.total-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 35px;
+}
+
+.total-row span {
+  font-size: 1.3rem;
+  font-weight: 600;
+}
+
+.final-price {
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: #0071e3;
+}
+
+/* Buttons */
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.btn-back,
+.btn-print {
+  width: 100%;
+  padding: 16px;
+  border-radius: 14px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-back {
+  background: #f5f5f7;
+  color: #1d1d1f;
+  border: none;
+}
+
+.btn-back:hover {
+  background: #e8e8ed;
+}
+
+.btn-print {
+  background: #0071e3;
+  color: white;
+  border: none;
+}
+
+.btn-print:hover {
+  background: #005bb5;
+}
+
+/* Sembunyikan tombol saat mencetak ke kertas */
+@media print {
+  .actions,
+  .status-badge {
+    display: none;
+  }
+  body {
+    background: white;
+  }
+  .receipt-container {
+    box-shadow: none;
+    max-width: 100%;
+  }
+}
