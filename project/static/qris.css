@@ -1,0 +1,157 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Plus Jakarta Sans", sans-serif;
+}
+
+body {
+  background-color: #f6f9fc;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+.qris-container {
+  width: 100%;
+  max-width: 450px;
+  text-align: center;
+}
+
+.qris-header {
+  margin-bottom: 25px;
+}
+
+.qris-logo {
+  font-size: 2.2rem;
+  font-weight: 900;
+  letter-spacing: -1px;
+  margin-bottom: 5px;
+}
+
+.qris-logo .q {
+  color: #1a4a7c;
+}
+.qris-logo .r {
+  color: #e53935;
+}
+.qris-logo .i {
+  color: #1a4a7c;
+}
+.qris-logo .s {
+  color: #e53935;
+}
+
+.qris-header p {
+  color: #6e6e73;
+  font-size: 1.1rem;
+}
+
+.payment-card {
+  background: white;
+  padding: 40px 30px;
+  border-radius: 28px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.06);
+  margin-bottom: 30px;
+}
+
+.total-display {
+  margin-bottom: 30px;
+}
+
+.total-display span {
+  font-size: 1rem;
+  color: #86868b;
+  font-weight: 500;
+}
+
+.total-display h2 {
+  font-size: 2.2rem;
+  color: #1d1d1f;
+  font-weight: 800;
+}
+
+.qr-wrapper {
+  position: relative;
+  background: #f8f9fa;
+  padding: 20px;
+  border-radius: 20px;
+  display: inline-block;
+  margin-bottom: 30px;
+  border: 2px solid #eee;
+}
+
+.qr-wrapper img {
+  display: block;
+  width: 220px;
+  height: 220px;
+}
+
+.scan-line {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  right: 20px;
+  height: 3px;
+  background: rgba(229, 57, 53, 0.5);
+  box-shadow: 0 0 10px #e53935;
+  animation: scan 3s infinite linear;
+}
+
+@keyframes scan {
+  0% {
+    top: 20px;
+  }
+  50% {
+    top: 235px;
+  }
+  100% {
+    top: 20px;
+  }
+}
+
+.instructions {
+  text-align: left;
+  background: #fff8e1;
+  padding: 15px 20px;
+  border-radius: 12px;
+}
+
+.instructions ol {
+  margin-left: 20px;
+  font-size: 0.95rem;
+  color: #5d4037;
+  line-height: 1.6;
+}
+
+.confirm-btn {
+  width: 100%;
+  padding: 18px;
+  background: #1a4a7c;
+  color: white;
+  border: none;
+  border-radius: 16px;
+  font-size: 1.2rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s, background 0.2s;
+  box-shadow: 0 8px 20px rgba(26, 74, 124, 0.2);
+}
+
+.confirm-btn:hover {
+  background: #123456;
+  transform: translateY(-2px);
+}
+
+.timer {
+  margin-top: 20px;
+  font-size: 1rem;
+  color: #86868b;
+}
+
+.timer span {
+  color: #e53935;
+  font-weight: 700;
+}

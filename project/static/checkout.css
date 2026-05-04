@@ -1,0 +1,190 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Plus Jakarta Sans", sans-serif;
+}
+
+body {
+  background-color: #f8f9fa;
+  color: #1d1d1f;
+  display: flex;
+  justify-content: center;
+  padding: 40px 20px;
+}
+
+.checkout-container {
+  width: 100%;
+  max-width: 600px;
+}
+
+.checkout-header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.checkout-header h1 {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: #0071e3;
+}
+
+.checkout-header p {
+  font-size: 1.1rem;
+  color: #6e6e73;
+}
+
+/* Kotak Pesanan Ala Struk */
+.order-box {
+  background: white;
+  padding: 30px;
+  border-radius: 24px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+  margin-bottom: 30px;
+}
+
+.order-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 0;
+  border-bottom: 1px dashed #d2d2d7;
+}
+
+.item-name {
+  font-size: 1.2rem;
+  font-weight: 600;
+  display: block;
+}
+
+.item-qty {
+  font-size: 1rem;
+  color: #86868b;
+}
+
+.item-subtotal {
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.total-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 20px;
+  padding-top: 10px;
+}
+
+.total-section span {
+  font-size: 1.3rem;
+  font-weight: 600;
+}
+
+.total-amount {
+  font-size: 2rem;
+  font-weight: 800;
+  color: #1d1d1f;
+}
+
+/* Form & Input */
+.input-section {
+  margin-bottom: 25px;
+}
+
+.section-label {
+  display: block;
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.name-input {
+  width: 100%;
+  padding: 16px;
+  border-radius: 12px;
+  border: 2px solid #d2d2d7;
+  font-size: 1.1rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.name-input:focus {
+  border-color: #0071e3;
+}
+
+/* Pilihan Pembayaran Custom */
+.payment-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+.payment-card {
+  cursor: pointer;
+}
+
+.payment-card input {
+  display: none; /* Sembunyikan radio button asli */
+}
+
+.card-content {
+  background: white;
+  padding: 20px;
+  border-radius: 16px;
+  border: 2px solid #d2d2d7;
+  text-align: center;
+  transition: all 0.2s;
+}
+
+.payment-card input:checked + .card-content {
+  border-color: #0071e3;
+  background: rgba(0, 113, 227, 0.05);
+  box-shadow: 0 0 0 1px #0071e3;
+}
+
+.card-content .icon {
+  font-size: 1.8rem;
+  display: block;
+  margin-bottom: 5px;
+}
+
+.card-content .text {
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+
+/* Tombol */
+.action-buttons {
+  margin-top: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.pay-button {
+  background: #0071e3;
+  color: white;
+  border: none;
+  padding: 20px;
+  border-radius: 16px;
+  font-size: 1.3rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.pay-button:hover {
+  background: #005bb5;
+}
+
+.back-link {
+  text-align: center;
+  color: #0071e3;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+
+.back-link:hover {
+  text-decoration: underline;
+}

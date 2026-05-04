@@ -1,33 +1,83 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-<body>
-    <h1>Detail Pesanan</h1>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Detail Pesanan #{{order.id}}</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='detail.css') }}"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="receipt-container">
+      <header class="receipt-header">
+        <div class="status-badge">Transaksi Berhasil</div>
+        <h1>Detail Pesanan</h1>
+        <p class="order-date">{{order.waktu}}</p>
+      </header>
 
-    <p><b>Nama : </b>{{order.nama_pembeli}}</p>
-    <p><b>Waktu : </b>{{order.waktu}}</p>
-    <p><b>Metode: </b>{{order.metode}}</p>
+      <section class="customer-info">
+        <div class="info-row">
+          <span>Nama Pembeli</span>
+          <strong
+            >{{order.nama_pembeli if order.nama_pembeli else 'Pelanggan
+            Umum'}}</strong
+          >
+        </div>
+        <div class="info-row">
+          <span>Metode Pembayaran</span>
+          <strong>{{order.metode | upper}}</strong>
+        </div>
+      </section>
 
-    <hr>
+      <hr class="divider" />
 
-    <h3>Daftar Pesanan</h3>
+      <section class="order-items">
+        <h3>Daftar Pesanan</h3>
+        <table class="item-table">
+          <thead>
+            <tr>
+              <th>Menu</th>
+              <th>Qty</th>
+              <th class="text-right">Subtotal</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for item in order["items"] %}
+            <tr>
+              <td>{{item.nama}}</td>
+              <td>{{item.jumlah}}</td>
+              <td class="text-right">
+                Rp {{ "{:,.0f}".format(item.subtotal).replace(',', '.') }}
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </section>
 
-    <ul>
-        {% for item in order["items"] %}
-        <li>{{item.nama}} - {{item.jumlah}} - {{item.subtotal}}</li>
-        {% endfor %}
-    </ul>
+      <hr class="divider" />
 
-    <hr>
+      <footer class="receipt-footer">
+        <div class="total-row">
+          <span>Total Bayar</span>
+          <span class="final-price"
+            >Rp {{ "{:,.0f}".format(order.total).replace(',', '.') }}</span
+          >
+        </div>
 
-    <p><b>Total : </b>Rp. {{order.total}}</p>
-
-    <br>
-
-    <a href="/dashboard">Kembali</a>
-</body>
+        <div class="actions">
+          <a href="/dashboard" class="btn-back">Kembali ke Dashboard</a>
+          <button onclick="window.print()" class="btn-print">
+            Cetak Struk
+          </button>
+        </div>
+      </footer>
+    </div>
+  </body>
 </html>
